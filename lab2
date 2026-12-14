@@ -1,0 +1,29 @@
+#include <iostream>
+#include <iomanip>
+#include <sstream>
+#include <string>
+#include <cmath>
+using namespace std;
+
+int main() {
+    const double TY_LE_DANH_GIA = 0.60;
+    const double TY_LE_THUE = 0.75 / 100.0;
+    double giaThuc;
+    string dongNhap;
+    char kyTuThua;
+
+    cout << "Nhap gia tri thuc (USD): ";
+    getline(cin, dongNhap);
+    istringstream ss(dongNhap);
+    if (!(ss >> giaThuc) || (ss >> kyTuThua)
+        || !isfinite(giaThuc) || giaThuc < 0) {
+        cout << "Du lieu khong hop le.\n";
+        return 0;
+    }
+    double giaDanhGia = giaThuc * TY_LE_DANH_GIA;
+    double thue = giaDanhGia * TY_LE_THUE;
+    cout << fixed << setprecision(2);
+    cout << "Gia tri danh gia: " << giaDanhGia << " USD\n";
+    cout << "Thue bat dong san: " << thue << " USD\n";
+    return 0;
+    }
